@@ -1,0 +1,10 @@
+{%- comment -%}
+  A variant's price. On sale (compare-at price above the price), the old
+  price is shown crossed out in front of the new one: "$26 $15".
+  Usage: {% render 'price', variant: current_variant %}
+{%- endcomment -%}
+{%- if variant.compare_at_price > variant.price -%}
+  <s class="price-was">{{ variant.compare_at_price | money_without_trailing_zeros }}</s> <span class="price-now">{{ variant.price | money_without_trailing_zeros }}</span>
+{%- else -%}
+  {{ variant.price | money_without_trailing_zeros }}
+{%- endif -%}

@@ -18,9 +18,11 @@
     var priceTop = page.querySelector('[data-price-top]');
     // An empty price (no such color/size) leaves the title price as it was,
     // so the first screen never shows a blank next to the name.
-    function setPrice(text) {
-      price.textContent = text;
-      if (priceTop && text) priceTop.textContent = text;
+    // html is the theme's own price markup (snippets/price.liquid), which
+    // can hold a crossed-out compare-at price during a sale.
+    function setPrice(html) {
+      price.innerHTML = html;
+      if (priceTop && html) priceTop.innerHTML = html;
     }
 
     // Phone size buttons (see main-product.liquid): a tap picks that size in
@@ -124,7 +126,7 @@
           return v.options.every(function (opt, i) { return chosen[i] === '' || opt === chosen[i]; });
         });
         if (sameColor) {
-          setPrice(sameColor.price);
+          setPrice(sameColor.price_html);
           if (mainImage && sameColor.image) {
             mainImage.removeAttribute('srcset');
             mainImage.src = sameColor.image;
@@ -161,7 +163,7 @@
         return;
       }
       idInput.value = match.id;
-      setPrice(match.price);
+      setPrice(match.price_html);
       if (mainImage && match.image) {
         mainImage.removeAttribute('srcset');
         mainImage.src = match.image;

@@ -251,6 +251,9 @@ select.form-select::-ms-expand { display: none; }
 
 #details_infobox { padding-top: 1em; padding-bottom: 2em; }
 .catalogprice { display: block; font-size: 2.5em; line-height: 1.1; }
+/* Sale: old price crossed out and smaller, new price in red. */
+.price-was { color: #888; font-size: 0.6em; font-weight: normal; }
+.price-now { color: #c00; }
 .attributes { margin-top: 0.4em; }
 .attributes select { margin-right: 0; }
 

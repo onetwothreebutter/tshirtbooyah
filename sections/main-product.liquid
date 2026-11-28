@@ -58,7 +58,7 @@
         {%- endcomment -%}
         <div class="product-heading">
           <h1 class="product-title">{{ product.title }}</h1>
-          <span class="product-heading__price" data-price-top>{{ current_variant.price | money_without_trailing_zeros }}</span>
+          <span class="product-heading__price" data-price-top>{% render 'price', variant: current_variant %}</span>
         </div>
         <div class="product-info__description">
           <div class="product-info__label">Description</div>
@@ -66,7 +66,7 @@
         </div>
 
         <div id="details_infobox">
-          <span class="catalogprice" data-price>{{ current_variant.price | money_without_trailing_zeros }}</span>
+          <span class="catalogprice" data-price>{% render 'price', variant: current_variant %}</span>
           {% render 'free-shipping', style: 'product' %}
 
           {%- form 'product', product, class: 'add-to-cart', data-product-form: '' -%}
@@ -214,6 +214,7 @@
                   "options": {{ variant.options | json }},
                   "available": {{ variant.available | json }},
                   "price": {{ variant.price | money_without_trailing_zeros | json }},
+                  "price_html": {% capture price_html %}{% render 'price', variant: variant %}{% endcapture %}{{ price_html | strip | json }},
                   "image": {% if variant.featured_media %}{{ variant.featured_media.preview_image | image_url: width: 700 | json }}{% else %}null{% endif %},
                   "image_full": {% if variant.featured_media %}{{ variant.featured_media.preview_image | image_url: width: 1600 | json }}{% else %}null{% endif %},
                   "image_alt": {{ variant.featured_media.alt | default: product.title | json }}
