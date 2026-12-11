@@ -7,7 +7,7 @@
     "preview": "node tools/preview.mjs \"$PWD\" preview"
   },
   "devDependencies": {
-    "@shopify/theme-check-node": "^3.0.0",
+    "@shopify/theme-check-node": "^4.1.0",
     "liquidjs": "^10.0.0"
   }
 }
